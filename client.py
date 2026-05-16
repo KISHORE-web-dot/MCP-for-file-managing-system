@@ -21,6 +21,7 @@ import argparse
 import io
 import json
 import logging
+import re
 import shlex
 import socket
 import sys
@@ -230,6 +231,12 @@ def dispatch(sock: socket.socket, tokens: list[str]) -> bool:
                 print(RED("  Line must be a number."))
                 return True
             content_idx = 4
+        else:
+            line_match = re.fullmatch(r"--line=?(\d+)", tokens[2])
+            if line_match:
+                position = "line"
+                line = int(line_match.group(1))
+                content_idx = 3
             
         content = " ".join(tokens[content_idx:])
         if not content:

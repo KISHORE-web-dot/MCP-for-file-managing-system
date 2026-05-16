@@ -91,7 +91,7 @@ mcp> list subdir                   # list a subdirectory
 mcp> create newfile.txt Hello!     # create text file
 mcp> append newfile.txt --bottom Last!  # append at bottom
 mcp> append newfile.txt --top Start!    # insert at line 1
-mcp> append newfile.txt --line 2 Mid!   # insert at line 2
+mcp> append newfile.txt --line 2 Mid!   # insert after line 2
 mcp> rename newfile.txt cool.txt   # rename item
 mcp> find txt                      # search for files
 mcp> copy sample.txt backup.txt    # copy a file

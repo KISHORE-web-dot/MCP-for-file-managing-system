@@ -230,7 +230,10 @@ def handle_append(sandbox: Path, payload: dict) -> tuple[int, dict]:
 
     try:
         if position == "bottom":
-            with open(path, "a", encoding="utf-8") as f:
+            with open(path, "r+", encoding="utf-8") as f:
+                existing = f.read()
+                if existing and not existing.endswith("\n"):
+                    f.write("\n")
                 f.write(content)
             return STATUS_OK, {"message": f"Appended at the bottom of '{path_raw}'"}
             
@@ -241,9 +244,19 @@ def handle_append(sandbox: Path, payload: dict) -> tuple[int, dict]:
             lines.insert(0, content)
             msg = f"Appended at the header of '{path_raw}'"
         elif position == "line":
-            idx = max(0, min(len(lines), int(line_num) - 1))
+            try:
+                line_num = int(line_num)
+            except (TypeError, ValueError):
+                return STATUS_GENERAL_ERR, {"message": "Line number must be a number"}
+
+            if line_num < 1:
+                return STATUS_GENERAL_ERR, {"message": "Line number must be 1 or greater"}
+
+            idx = min(len(lines), line_num)
+            if idx > 0 and not lines[idx - 1].endswith("\n"):
+                lines[idx - 1] += "\n"
             lines.insert(idx, content)
-            msg = f"Appended at line {idx+1} of '{path_raw}'"
+            msg = f"Appended after line {line_num} of '{path_raw}'"
         else:
             return STATUS_GENERAL_ERR, {"message": "Invalid position modifier"}
             
