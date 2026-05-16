@@ -1,0 +1,5 @@
+This is a sample file used for testing the File MCP Server.
+It was placed here by setup_sandbox.py.
+
+You can copy, move, or delete this file using the client.
+This drops in at the very end!This becomes the very first line!--3 This is injected safely into line 3!

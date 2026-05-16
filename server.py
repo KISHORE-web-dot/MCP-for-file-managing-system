@@ -383,5 +383,3 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     start_server(args.host, args.port, Path(args.sandbox))
-#   M C P - f o r - f i l e - m a n a g i n g - s y s t e m  
- 

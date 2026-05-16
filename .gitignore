@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+
+test_out.txt
+
+server_files/*
+!server_files/
+!server_files/sample.txt
